@@ -221,6 +221,11 @@ public class MrySelfOperationJob {
                 .number((double) platform.mobileAccessRatio())
                 .build();
 
+        FNumberInputControl totalQrGenerationControl = (FNumberInputControl) allControls.get(QR_GENERATE_COUNT_CONTROL_ID);
+        NumberInputAnswer totalQrGenerationAnswer = NumberInputAnswer.answerBuilder(requireNonNull(totalQrGenerationControl))
+                .number((double) platform.getQrGenerationCount())
+                .build();
+
         FDateControl totalDateControl = (FDateControl) allControls.get(TOTAL_DATE_CONTROL_ID);
         DateAnswer totalDateAnswer = DateAnswer.answerBuilder(requireNonNull(totalDateControl))
                 .date(yesterday.toString())
@@ -228,7 +233,7 @@ public class MrySelfOperationJob {
 
         return Set.of(totalTenantAnswer, totalAppAnswer, totalQrAnswer,
                 totalSubmissionAnswer, totalMemberAnswer, mobileAccessRatioAnswer,
-                totalDateAnswer);
+                totalQrGenerationAnswer, totalDateAnswer);
     }
 
     private void syncAllTenantsToManagedQrs() {

@@ -9,8 +9,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Repository;
 
-import static com.mryqr.management.platform.domain.Platform.Fields.mobileAccessCount;
-import static com.mryqr.management.platform.domain.Platform.Fields.nonMobileAccessCount;
+import static com.mryqr.management.platform.domain.Platform.Fields.*;
 import static com.mryqr.management.platform.domain.Platform.PLATFORM_ID;
 import static org.springframework.data.mongodb.core.query.Criteria.where;
 
@@ -42,6 +41,14 @@ public class MongoPlatformRepository extends MongoBaseRepository<Platform> imple
         Query query = Query.query(where("_id").is(PLATFORM_ID));
         Update update = new Update();
         update.inc(nonMobileAccessCount, 1);
+        mongoTemplate.updateFirst(query, update, Platform.class);
+    }
+
+    @Override
+    public void recordQrGeneration() {
+        Query query = Query.query(where("_id").is(PLATFORM_ID));
+        Update update = new Update();
+        update.inc(qrGenerationCount, 1);
         mongoTemplate.updateFirst(query, update, Platform.class);
     }
 }

@@ -19,6 +19,7 @@ import static lombok.AccessLevel.PRIVATE;
 public class Platform extends AggregateRoot { // Used to store information of the whole platform
     private long mobileAccessCount;
     private long nonMobileAccessCount;
+    private long qrGenerationCount;
 
     public final static String PLATFORM_ID = "PLF000000000000000001";
 
@@ -30,5 +31,4 @@ public class Platform extends AggregateRoot { // Used to store information of th
         long total = this.mobileAccessCount + this.nonMobileAccessCount;
         return total == 0 ? 0 : this.mobileAccessCount * 100 / total;
     }
-
 }

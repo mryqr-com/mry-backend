@@ -62,6 +62,7 @@ public class MryOperationApp {
     public static final String TOTAL_SUBMISSION_CONTROL_ID = "c_u1MHtIm_Q0WPWOJAxiHE0Q";
     public static final String TOTAL_MEMBER_CONTROL_ID = "c_Jv2GvxZtTU-F2aCofIp0FA";
     public static final String MOBILE_ACCESS_RATIO_CONTROL_ID = "c_vmMwzro34G3QuG9W4GLziA";
+    public static final String QR_GENERATE_COUNT_CONTROL_ID = "c_dk7BgV7RUmhGJUEHoKMrMN";
     public static final String TOTAL_DATE_CONTROL_ID = "c_ba9pMtAq7k49AAHF8fmS8h";
     public static final String SYNC_DELTA_PAGE_ID = "p_xlOcxTIBQMqki1a6D5sskw";
     public static final String DELTA_TENANT_CONTROL_ID = "c_058wJ8RHSlS7EPBsu3XvVA";
@@ -89,6 +90,7 @@ public class MryOperationApp {
         FNumberInputControl totalSubmissionControl = createNumberInputControl("总提交数", TOTAL_SUBMISSION_CONTROL_ID);
         FNumberInputControl totalMemberControl = createNumberInputControl("总用户数", TOTAL_MEMBER_CONTROL_ID);
         FNumberInputControl mobileAccessRatioControl = createNumberInputControl("移动端占比", MOBILE_ACCESS_RATIO_CONTROL_ID);
+        FNumberInputControl qrGenerateCountControl = createNumberInputControl("二维码生成器生成总量", QR_GENERATE_COUNT_CONTROL_ID);
         FDateControl totalDateControl = FDateControl.builder()
                 .type(DATE)
                 .id(TOTAL_DATE_CONTROL_ID)
@@ -110,6 +112,7 @@ public class MryOperationApp {
                         totalSubmissionControl,
                         totalMemberControl,
                         mobileAccessRatioControl,
+                        qrGenerateCountControl,
                         totalDateControl))
                 .submitButton(defaultSubmitButton())
                 .setting(defaultPageSettingBuilder()

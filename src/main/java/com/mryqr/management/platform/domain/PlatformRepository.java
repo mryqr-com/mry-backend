@@ -12,4 +12,6 @@ public interface PlatformRepository {
 
     void increaseNonMobileAccessCount();
 
+    void recordQrGeneration();
+
 }
